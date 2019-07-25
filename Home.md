@@ -1,0 +1,1 @@
+Welcome to the proyo wiki! You can view all the pages on the sidebar on the right.
