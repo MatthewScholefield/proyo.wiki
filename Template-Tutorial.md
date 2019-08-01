@@ -35,6 +35,31 @@ Red [
 print "Hello, from {{project_folder}}!"
 ```
 
+## Scripts
+
+Files named `_` or anything starting and ending with `_` are special scripts that are executed before processing any files in a folder. Suppose that we wanted to use `project_folder.title()` many times in multiple files. Instead of repeating it we could define a variable like so:
+
+`red-app/_`:
+
+```python
+# ~~~
+project_folder = ...
+caps_project = project_folder.title()
+... = caps_project
+```
+Now we can use `{{caps_project}}` in any file in the same folder
+or a subfolder. The scripting language is Python code with the
+following special syntactical rules:
+
+ - Use `thing = ...` to import a variable from anywhere previously declared
+ - Use `... = thing` to export a variable to all templates / scripts in or beneath the current directory
+ - Use `# ~~~` as a separator between phases of a script (anything after `# ~~~` is ignored like a comment)
+
+You can read about specific phases below, but in the specific
+case above you would want to make sure to keep a single separator
+above variables you declare that use parameters from the user
+(like `project_folder`).
+
 ## Conditionals
 
 When generating a file, often times we only want to generate certain chunks if a
@@ -55,5 +80,15 @@ This quote outlines exactly what I'm here to speak about today.
 ```
 As you can see, `# ~ #` (aka. a single `#` after `# ~`) indicates a de-indent.
 
+# Phases
+
+When a script runs, it gets evaluated in four phases:
+ 1. Parse phase: All scripts are traversed to generated a proper command line parser
+ 2. Run phase: Scripts in the tree that the user selects are executed with `args` extracted from the users's cli arguments to the `ArgumentParser`
+ 3. Post-run phase: After templates are generated into the new folder, this phase runs to do things like install package managers etc.
 
 
+
+# Macros
+
+There are 
