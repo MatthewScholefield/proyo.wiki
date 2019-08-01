@@ -91,4 +91,4 @@ When a script runs, it gets evaluated in four phases:
 
 # Macros
 
-There are 
+When a script file matches the name of a macro in the `proyo/macros` folder, the macro's code is copied into the file before anything in the script runs. So, you can place empty files with specific names to gain behaviors provided by macros.
