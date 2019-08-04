@@ -1,7 +1,17 @@
 # Tutorial
-During this tutorial, we will be making a new template for the
-[Red](https://github.com/red/red) programming langauge. First,
-make sure you've checked out the Proyo git repo and are 
+Let's start off by making a template for the [Red](https://github.com/red/red) programming langauge. First,
+make sure you've checked out the Proyo git repo and used `pip install -e .` to link it to the git clone:
+
+```bash
+# Setup
+git clone https://github.com/MatthewScholefield/proyo.git
+cd proyo
+python3 -m venv .venv/
+.venv/bin/pip install -e .
+
+# Run in each terminal
+source .venv/bin/activate
+```
 
 ## Add Folder
 
@@ -83,10 +93,9 @@ As you can see, `# ~ #` (aka. a single `#` after `# ~`) indicates a de-indent.
 # Phases
 
 When a script runs, it gets evaluated in four phases:
- 1. Parse phase: All scripts are traversed to generated a proper command line parser
- 2. Run phase: Scripts in the tree that the user selects are executed with `args` extracted from the users's cli arguments to the `ArgumentParser`
- 3. Post-run phase: After templates are generated into the new folder, this phase runs to do things like install package managers etc.
-
+ 1. **Parse phase**: All scripts are traversed to generated a proper command line parser
+ 2. **Run phase**: Scripts in the tree that the user selects are executed with `args` extracted from the users's cli arguments to the `ArgumentParser`
+ 3. **Post-run phase**: After templates are generated into the new folder, this phase runs to do things like install package managers etc.
 
 
 # Macros
