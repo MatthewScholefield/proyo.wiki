@@ -98,6 +98,64 @@ When a script runs, it gets evaluated in four phases:
  3. **Post-run phase**: After templates are generated into the new folder, this phase runs to do things like install package managers etc.
 
 
+# Arguments
+
+So, to add arguments to the command line parser, we want to modify the parser
+during Phase 1 in a script in the appropriate folder. Create a new folder called
+`templates/create/bash-game`. We'll use it to generate code for a simple text
+game written using Bash. To add some options, write the following script:
+
+`bash-game/_`:
+```python
+parser = ...
+
+parser.add_argument('levels', nargs='*')
+parser.add_argument('--show-welcome', action='store_true')
+```
+
+Finally, we can write the actual template:
+
+`bash-game/game.sh`:
+```bash
+# ~ if args.show_welcome:
+echo "Welcome to {{project_name}}!"
+# ~ #
+echo "Levels: {{' '.join('"{}"'.format(i) for i in args.levels)}}"
+```
+
+Or, alternatively, we could add some more complex logic:
+
+`bash-game/game.sh`:
+```bash
+#!/usr/bin/env bash
+# A template for a random game written in Bash
+
+# ~ if args.show_welcome:
+echo "Welcome to {{project_name}}!"
+# ~ #
+
+# ~ if len(args.levels) > 0:
+echo "Choose a level:"
+# ~ levels = ' '.join('"{}"'.format(i) for i in args.levels)
+n=1
+for level in {{levels}}; do
+    echo " $n. $level"
+    n=$((n+1))
+done
+
+read level
+
+while ((level >= n)) || ! ((level)); do
+    echo "Invalid level. Enter a number between 1 and $((n-1))"
+    read level
+done
+
+echo "You chose level $level"
+# ~ #
+```
+
+Now we can generate a game with `proyo create bash-game --show-welcome "Tunnel of Death" "Ice Cavern" my-bash-game`.
+
 # Macros
 
 When a script file matches the name of a macro in the `proyo/macros` folder, the macro's code is copied into the file before anything in the script runs. So, you can place empty files with specific names to gain behaviors provided by macros.
